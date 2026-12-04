@@ -2,7 +2,21 @@
 
 本地命令将 Markdown 笔记转成 16:9 `.pptx` 课件。Agent 的调用方式放在 [转换工作流](workflows/md-to-ppt.md)。
 
-## 使用
+## 安装为 Agent Skill
+
+需要 Git 和 Node.js 22.12 或更新版本。Codex 用户可以安装到用户级技能目录。
+
+```sh
+mkdir -p ~/.agents/skills
+git clone --depth 1 https://github.com/ZhiyuSun/md2ppt.git ~/.agents/skills/md2ppt
+npm --prefix ~/.agents/skills/md2ppt ci
+```
+
+在 Codex 里说「用 `$md2ppt` 把 `/你的目录/第三课.md` 转成 PPT，用 `pdf-match` 主题」。它会调用同一个本地转换器，并汇报成品路径、页数和告警。
+
+仓库根目录包含完整的 [Skill](SKILL.md) 和转换代码。使用 Codex 的 Skill Installer 时，选择 `ZhiyuSun/md2ppt` 的根目录 `.`，把安装名称设为 `md2ppt`，再在安装目录运行一次 `npm ci`。其他支持 Agent Skills 的 Agent 可按自己的规则安装仓库根目录。Agent 需要能运行 Node.js，并访问讲稿和成品目录。
+
+## 直接运行命令
 
 需要 Node.js 22.12 或更新版本。首次在普通环境使用时运行 `npm install`。当前 Codex 工作区可使用随运行环境安装的依赖。
 
