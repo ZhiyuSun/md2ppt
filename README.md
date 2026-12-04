@@ -4,30 +4,15 @@
 
 ## 安装为 Agent Skill
 
-需要 Git 和 Node.js 22.12 或更新版本。Codex 用户可以安装到用户级技能目录。
+把下面这段发给你的 Agent。
 
-```sh
-mkdir -p ~/.agents/skills
-git clone --depth 1 https://github.com/ZhiyuSun/md2ppt.git ~/.agents/skills/md2ppt
-npm --prefix ~/.agents/skills/md2ppt ci
-```
+> 请安装 GitHub 仓库 `ZhiyuSun/md2ppt` 的 Markdown 转 PPT Skill。请按你的安装方式导入完整仓库，首次在安装目录运行 `npm ci`，再用 `examples/first-lesson.md` 试跑一次并告诉我成品路径。
 
-在 Codex 里说「用 `$md2ppt` 把 `/你的目录/第三课.md` 转成 PPT，用 `starfield` 主题」。它会调用同一个本地转换器，并汇报成品路径、页数和告警。
-
-仓库根目录包含完整的 [Skill](SKILL.md) 和转换代码。使用 Codex 的 Skill Installer 时，选择 `ZhiyuSun/md2ppt` 的根目录 `.`，把安装名称设为 `md2ppt`，再在安装目录运行一次 `npm ci`。其他支持 Agent Skills 的 Agent 可按自己的规则安装仓库根目录。Agent 需要能运行 Node.js，并访问讲稿和成品目录。
-
-## 在其他 Agent 上使用
-
-| Agent | 放置方式和调用 |
-| --- | --- |
-| DeepSeek Harness | 默认可和 Codex 共用 `~/.agents/skills/md2ppt`。启用本地 Skill 发现的配置后，可通过 `/md2ppt` 调用。[DeepSeek Harness 技能目录](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/skill/skill-filesystem/README.zh.md) |
-| WorkBuddy Code CLI | 将完整项目放到 `~/.codebuddy/skills/md2ppt`，在该目录运行 `npm ci`，然后在 CLI 里用 `/md2ppt` 调用。[WorkBuddy Code CLI 技能说明](https://www.workbuddy.cn/docs/cli/skills) |
-
-WorkBuddy 桌面端提供本地技能包导入。通过这一入口安装时，技能包需要带上完整项目，并让执行任务的环境能运行 Node.js 22.12 或更新版本。工作区需能读取讲稿和图片，也能写入成品目录。仅支持命令执行的 Agent 可以直接使用下方的 CLI 示例。[WorkBuddy 本地技能说明](https://www.tencentcloud.com/zh/document/product/1316/84503)
+仓库根目录包含 [SKILL.md](SKILL.md) 和配套转换器。运行需要 Node.js 22.12 或更新版本，并且执行环境需要能读取讲稿和图片、写入成品目录。安装成功后，可以直接说「用 md2ppt 把这份 Markdown 转成 PPT，主题选星空青」。
 
 ## 直接运行命令
 
-需要 Node.js 22.12 或更新版本。首次在普通环境使用时运行 `npm ci`。当前 Codex 工作区可使用随运行环境安装的依赖。
+需要 Node.js 22.12 或更新版本。首次使用时，在项目目录运行 `npm ci`。
 
 ```sh
 node scripts/md-to-ppt '/你的目录/第三课.md'
