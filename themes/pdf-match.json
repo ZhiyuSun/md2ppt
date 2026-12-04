@@ -1,0 +1,13 @@
+{
+  "design": { "layout": "pdf-match", "coverTitleSize": 72 },
+  "colors": {
+    "background": "050510", "title": "38F9D7", "text": "B3BFCA", "accent": "38F9D7",
+    "muted": "5A6072", "codeBackground": "141928", "tableHeader": "101521",
+    "tableHeaderText": "38F9D7", "tableRow": "101320", "tableAlternate": "111725",
+    "tableBorder": "33374A", "surface": "111523", "rule": "303747", "accentSecondary": "15665D",
+    "warning": "FFE0A6", "warningBackground": "392A30", "link": "BCECE8"
+  },
+  "sizes": { "title": 40.8, "heading": 22.5, "body": 22.5, "table": 18.5 },
+  "spacing": { "marginX": 0.6666667, "marginTop": 0.6208333, "marginBottom": 0.44,
+    "titleGap": 0.29, "blockGap": 0.20, "lineHeight": 1.24, "tableCellPadding": 0.13 }
+}

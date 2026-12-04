@@ -1,0 +1,36 @@
+{
+  "colors": {
+    "background": "F9FAFC",
+    "title": "172B45",
+    "text": "263649",
+    "accent": "22695F",
+    "muted": "4F647B",
+    "codeBackground": "ECF0F5",
+    "tableHeader": "213951",
+    "tableHeaderText": "FFFFFF",
+    "tableRow": "FFFFFF",
+    "tableAlternate": "EEF3F7",
+    "tableBorder": "CFD9E3",
+    "warning": "8B4326",
+    "warningBackground": "FAEFE6",
+    "surface": "EDF2F7",
+    "rule": "CFD9E3",
+    "accentSecondary": "607D9C",
+    "link": "22695F"
+  },
+  "design": { "layout": "minimal", "coverTitleSize": 50 },
+  "fonts": { "body": "Hiragino Sans GB", "code": "Menlo" },
+  "sizes": { "title": 34, "heading": 25, "body": 21, "code": 17, "table": 17 },
+  "spacing": {
+    "marginX": 0.76,
+    "marginTop": 0.53,
+    "marginBottom": 0.46,
+    "titleGap": 0.32,
+    "blockGap": 0.18,
+    "lineHeight": 1.27,
+    "listIndent": 0.33,
+    "codePadding": 0.2,
+    "tableCellPadding": 0.1,
+    "tableMinColumnWidth": 1.15
+  }
+}

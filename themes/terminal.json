@@ -1,0 +1,23 @@
+{
+  "design": { "layout": "terminal", "coverTitleSize": 53 },
+  "colors": {
+    "background": "0D1715",
+    "title": "F2F7F1",
+    "text": "DDE9E0",
+    "accent": "A1DDB7",
+    "muted": "AAC1B3",
+    "codeBackground": "152520",
+    "tableHeader": "203A30",
+    "tableHeaderText": "F2F7F1",
+    "tableRow": "101D1A",
+    "tableAlternate": "152420",
+    "tableBorder": "2D493E",
+    "warning": "F3D5AF",
+    "warningBackground": "362C26",
+    "surface": "12211C",
+    "rule": "2C483C",
+    "accentSecondary": "6A9A82"
+  },
+  "spacing": { "marginX": 0.99, "marginTop": 0.64, "marginBottom": 0.65,
+    "titleGap": 0.52, "blockGap": 0.28, "lineHeight": 1.31, "tableCellPadding": 0.13 }
+}

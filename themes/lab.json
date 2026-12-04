@@ -1,0 +1,21 @@
+{
+  "design": { "layout": "lab" },
+  "colors": {
+    "background": "F6F9FE",
+    "title": "152B54",
+    "text": "223650",
+    "accent": "2358D6",
+    "muted": "4B6383",
+    "codeBackground": "E7EFFC",
+    "tableHeader": "254E9F",
+    "tableHeaderText": "FFFFFF",
+    "tableRow": "FFFFFF",
+    "tableAlternate": "EBF2FC",
+    "tableBorder": "C7D7EF",
+    "warning": "803D20",
+    "warningBackground": "FBEBDD",
+    "surface": "E7EEFC",
+    "rule": "C5D6F1",
+    "accentSecondary": "86AAF6"
+  }
+}

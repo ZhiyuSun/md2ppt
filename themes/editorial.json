@@ -1,0 +1,11 @@
+{
+  "design": { "layout": "editorial", "coverTitleSize": 58 },
+  "colors": {
+    "background": "F6F3EB", "title": "191C20", "text": "191C20", "accent": "2942C7",
+    "muted": "525B65", "codeBackground": "EBE9E3", "tableHeader": "2942C7",
+    "tableHeaderText": "FFFFFF", "tableRow": "F6F3EB", "tableAlternate": "F0EDE4",
+    "tableBorder": "C8CBC9", "surface": "F6F3EB", "rule": "C8CBC9", "accentSecondary": "6F83F3"
+  },
+  "sizes": { "title": 37, "heading": 24, "body": 21, "table": 17.5 },
+  "spacing": { "marginX": 0.88, "marginTop": 1.04, "marginBottom": 0.70, "titleGap": 0.57 }
+}

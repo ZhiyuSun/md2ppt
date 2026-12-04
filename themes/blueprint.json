@@ -1,0 +1,21 @@
+{
+  "design": { "layout": "blueprint" },
+  "colors": {
+    "background": "0B1729",
+    "title": "F1F8FF",
+    "text": "E5F1FC",
+    "accent": "58DDF3",
+    "muted": "BDD1E5",
+    "codeBackground": "142940",
+    "tableHeader": "184B69",
+    "tableHeaderText": "F3FBFF",
+    "tableRow": "101F33",
+    "tableAlternate": "172B43",
+    "tableBorder": "315573",
+    "warning": "FFE3AD",
+    "warningBackground": "382B27",
+    "surface": "102239",
+    "rule": "234460",
+    "accentSecondary": "4C8DBE"
+  }
+}

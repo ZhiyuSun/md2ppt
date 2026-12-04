@@ -1,0 +1,24 @@
+{
+  "design": { "layout": "lecture", "coverTitleSize": 54 },
+  "colors": {
+    "background": "101C26",
+    "title": "F2F8F7",
+    "text": "DDE9EB",
+    "accent": "91DFD2",
+    "muted": "ABC2CC",
+    "codeBackground": "182B38",
+    "tableHeader": "22424C",
+    "tableHeaderText": "F2F8F7",
+    "tableRow": "13232E",
+    "tableAlternate": "172935",
+    "tableBorder": "355460",
+    "warning": "F8E0BF",
+    "warningBackground": "3B302A",
+    "surface": "182B36",
+    "rule": "365A66",
+    "accentSecondary": "58948F"
+  },
+  "sizes": { "title": 35, "heading": 24, "body": 20.5, "table": 18 },
+  "spacing": { "marginX": 0.95, "marginTop": 0.72, "marginBottom": 0.62,
+    "titleGap": 0.48, "blockGap": 0.22, "lineHeight": 1.23, "tableCellPadding": 0.10 }
+}
