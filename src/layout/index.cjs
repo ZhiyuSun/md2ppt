@@ -30,7 +30,7 @@ function layoutDocument(blocks, fallbackTitle, theme, warnings) {
   const lineHeight = (size) => size * spacing.lineHeight / 72;
   const slides = [];
   const isLecture = theme.design.layout === 'lecture';
-  const isReference = theme.design.layout === 'pdf-match';
+  const isReference = theme.design.layout === 'starfield';
   const formatLists = isLecture || isReference || theme.design.layout === 'editorial';
   const sectionStarts = [];
 

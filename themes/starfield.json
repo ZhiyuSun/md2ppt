@@ -1,5 +1,5 @@
 {
-  "design": { "layout": "pdf-match", "coverTitleSize": 72 },
+  "design": { "layout": "starfield", "coverTitleSize": 72 },
   "colors": {
     "background": "050510", "title": "38F9D7", "text": "B3BFCA", "accent": "38F9D7",
     "muted": "5A6072", "codeBackground": "141928", "tableHeader": "101521",

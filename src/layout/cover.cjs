@@ -33,7 +33,7 @@ function makeCover(section, theme, wrap, lineHeight) {
   if (theme.design.layout === 'minimal' || section.level !== 1 || section.blocks.length > 3
     || section.blocks.some((block) => block.kind !== 'text' || block.depth || block.quote)) return null;
 
-  if (theme.design.layout === 'pdf-match') return referenceCover(section, theme, wrap, lineHeight);
+  if (theme.design.layout === 'starfield') return referenceCover(section, theme, wrap, lineHeight);
 
   const editorial = theme.design.layout === 'editorial';
   const x = editorial ? theme.spacing.marginX : Math.max(theme.spacing.marginX, 0.92);

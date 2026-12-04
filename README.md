@@ -12,13 +12,22 @@ git clone --depth 1 https://github.com/ZhiyuSun/md2ppt.git ~/.agents/skills/md2p
 npm --prefix ~/.agents/skills/md2ppt ci
 ```
 
-在 Codex 里说「用 `$md2ppt` 把 `/你的目录/第三课.md` 转成 PPT，用 `pdf-match` 主题」。它会调用同一个本地转换器，并汇报成品路径、页数和告警。
+在 Codex 里说「用 `$md2ppt` 把 `/你的目录/第三课.md` 转成 PPT，用 `starfield` 主题」。它会调用同一个本地转换器，并汇报成品路径、页数和告警。
 
 仓库根目录包含完整的 [Skill](SKILL.md) 和转换代码。使用 Codex 的 Skill Installer 时，选择 `ZhiyuSun/md2ppt` 的根目录 `.`，把安装名称设为 `md2ppt`，再在安装目录运行一次 `npm ci`。其他支持 Agent Skills 的 Agent 可按自己的规则安装仓库根目录。Agent 需要能运行 Node.js，并访问讲稿和成品目录。
 
+## 在其他 Agent 上使用
+
+| Agent | 放置方式和调用 |
+| --- | --- |
+| DeepSeek Harness | 默认可和 Codex 共用 `~/.agents/skills/md2ppt`。启用本地 Skill 发现的配置后，可通过 `/md2ppt` 调用。[DeepSeek Harness 技能目录](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/skill/skill-filesystem/README.zh.md) |
+| WorkBuddy Code CLI | 将完整项目放到 `~/.codebuddy/skills/md2ppt`，在该目录运行 `npm ci`，然后在 CLI 里用 `/md2ppt` 调用。[WorkBuddy Code CLI 技能说明](https://www.workbuddy.cn/docs/cli/skills) |
+
+WorkBuddy 桌面端提供本地技能包导入。通过这一入口安装时，技能包需要带上完整项目，并让执行任务的环境能运行 Node.js 22.12 或更新版本。工作区需能读取讲稿和图片，也能写入成品目录。仅支持命令执行的 Agent 可以直接使用下方的 CLI 示例。[WorkBuddy 本地技能说明](https://www.tencentcloud.com/zh/document/product/1316/84503)
+
 ## 直接运行命令
 
-需要 Node.js 22.12 或更新版本。首次在普通环境使用时运行 `npm install`。当前 Codex 工作区可使用随运行环境安装的依赖。
+需要 Node.js 22.12 或更新版本。首次在普通环境使用时运行 `npm ci`。当前 Codex 工作区可使用随运行环境安装的依赖。
 
 ```sh
 node scripts/md-to-ppt '/你的目录/第三课.md'
@@ -26,7 +35,7 @@ node scripts/md-to-ppt '/你的目录/第三课.md' --output 'output/第三课.p
 node scripts/md-to-ppt '/你的目录/第三课.md' --theme blueprint
 node scripts/md-to-ppt '/你的目录/第三课.md' --theme lecture
 node scripts/md-to-ppt '/你的目录/第三课.md' --theme '/你的目录/课堂主题.json'
-node scripts/md-to-ppt examples/first-lesson.md --theme pdf-match
+node scripts/md-to-ppt examples/first-lesson.md --theme starfield
 ```
 
 默认为项目下的 `output/第三课.pptx`。转换过程在本机完成。文本、代码和表格生成可编辑的 PowerPoint 元素。
@@ -40,11 +49,11 @@ node scripts/md-to-ppt examples/first-lesson.md --theme pdf-match
 | `--theme lab` | [浅色实验室](themes/lab.json)，钴蓝封面图形、浅色正文和对比鲜明的表头 |
 | `--theme lecture` | [青蓝讲义](themes/lecture.json)，可点击的章节导览、按内容排布的对照页和横线表格 |
 | `--theme editorial` | [象牙白与钴蓝](themes/editorial.json)，对应《认识 GPT 模型》授课版的浅底、环形封面和留白 |
-| `--theme pdf-match` | [PDF 同款](themes/pdf-match.json)，星空背景、青色标题、双区目录和章节过渡页 |
+| `--theme starfield` | [星空青](themes/starfield.json)，星空背景、青色标题、双区目录和章节过渡页 |
 
 科技主题各有对应的对齐线和字号层级。以一级标题开头、导语较短的笔记会使用对应的封面版式。青蓝讲义从二级标题生成导览，并根据长度把以加粗词开头的同级列表排成并列栏或对照行。自定义主题可以设置 `design.layout` 为上述名称或 `minimal`，并覆盖配色、字号和间距。
 
-授课时先把原 Markdown 提炼成课件稿，每页保留一个主旨和少量支撑信息，再选择主题转换。`pdf-match` 默认生成深色星空背景，可以用 `--background '/你的目录/背景.png'` 指定本机的 16:9 PNG 或 JPEG。新文字是可编辑 PowerPoint 元素，字形和换行取决于本机字体。
+授课时先把原 Markdown 提炼成课件稿，每页保留一个主旨和少量支撑信息，再选择主题转换。`starfield` 默认生成深色星空背景，可以用 `--background '/你的目录/背景.png'` 指定本机的 16:9 PNG 或 JPEG。新文字是可编辑 PowerPoint 元素，字形和换行取决于本机字体。 旧参数 `--theme pdf-match` 仍可调用星空青。
 
 ## 分页与图片
 

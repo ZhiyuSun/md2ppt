@@ -3,7 +3,9 @@ const { resolve } = require('node:path');
 const defaults = require('../themes/default.json');
 
 const slideSize = Object.freeze({ width: 13 + 1 / 3, height: 7.5 });
-const styles = new Set(['blueprint', 'terminal', 'lab', 'lecture', 'editorial', 'pdf-match']);
+const themesDirectory = resolve(__dirname, '..', 'themes');
+const legacyStarfield = 'pdf-match';
+const styles = new Set(['blueprint', 'terminal', 'lab', 'lecture', 'editorial', 'starfield']);
 const styledDefaults = {
   ...defaults,
   spacing: { ...defaults.spacing, marginX: 0.92, marginTop: 0.67, marginBottom: 0.52,
@@ -11,10 +13,13 @@ const styledDefaults = {
 };
 
 async function loadTheme(path) {
-  const themePath = styles.has(path) ? resolve(__dirname, '..', 'themes', `${path}.json`) : path;
+  const legacyPath = path && resolve(path) === resolve(themesDirectory, `${legacyStarfield}.json`);
+  const name = path === legacyStarfield || legacyPath ? 'starfield' : path;
+  const themePath = styles.has(name) ? resolve(themesDirectory, `${name}.json`) : name;
   const overrides = themePath && themePath !== 'default' ? JSON.parse(await readFile(themePath, 'utf8')) : {};
+  if (overrides?.design?.layout === legacyStarfield) overrides.design.layout = 'starfield';
   const base = styles.has(overrides?.design?.layout) ? styledDefaults : defaults;
-  const theme = mergeTheme(base, overrides, '', overrides?.design?.layout === 'pdf-match');
+  const theme = mergeTheme(base, overrides, '', overrides?.design?.layout === 'starfield');
   if (theme.design.layout !== 'minimal' && !styles.has(theme.design.layout)) {
     throw new Error(`未知的主题版式 ${theme.design.layout}。可选 minimal、${[...styles].join('、')}。`);
   }

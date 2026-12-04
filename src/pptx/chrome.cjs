@@ -161,7 +161,7 @@ function drawChrome(slide, page, theme) {
   const { colors, design, spacing } = theme;
   const { title } = page;
   const layout = design.layout;
-  if (layout === 'pdf-match') {
+  if (layout === 'starfield') {
     referenceChrome(slide, page, theme);
     return;
   }
@@ -220,7 +220,7 @@ function drawLecturePanel(slide, element, theme) {
     box(slide, x, y, w, 0.012, colors.rule);
     return;
   }
-  if (design.layout === 'pdf-match' && variant === 'column') {
+  if (design.layout === 'starfield' && variant === 'column') {
     slide.addShape('rect', { x, y, w, h, fill: { color: 'FFFFFF', transparency: 98 },
       line: { color: colors.rule, transparency: 20, width: 0.65 } });
     return;

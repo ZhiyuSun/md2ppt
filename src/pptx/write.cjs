@@ -64,7 +64,7 @@ function putTable(slide, element, theme) {
     fontFace: theme.fonts.body, fontSize: element.size,
     margin: element.padding < 1 ? element.padding : element.padding * 72,
     valign: 'top', lineSpacing: element.lineHeight * 72, paraSpaceAfter: 0,
-    border: ['terminal', 'lecture', 'editorial', 'pdf-match'].includes(design.layout)
+    border: ['terminal', 'lecture', 'editorial', 'starfield'].includes(design.layout)
       ? [rule, noRule, rule, noRule] : rule, autoPage: false,
   });
 }
@@ -99,7 +99,7 @@ async function writePresentation(pages, theme, title, backgroundPath) {
   deck.title = title;
   deck.theme = { headFontFace: theme.fonts.body, bodyFontFace: theme.fonts.body, lang: 'zh-CN' };
   const pageNumbers = new Map(pages.map((page, index) => [page, index + 1]));
-  const referenceMaster = theme.design.layout === 'pdf-match' ? 'PDF_REFERENCE' : undefined;
+  const referenceMaster = theme.design.layout === 'starfield' ? 'STARFIELD' : undefined;
   if (referenceMaster) {
     const background = backgroundPath ? { path: backgroundPath } : { data: starfield() };
     deck.defineSlideMaster({ title: referenceMaster, background });

@@ -12,7 +12,7 @@ Use the converter bundled in this skill. Its entry point is `scripts/md-to-ppt`,
 
    ```sh
    node "/path/to/installed/md2ppt/scripts/md-to-ppt" "/path/to/notes.md" \
-     --theme pdf-match --output "/path/to/notes.pptx"
+     --theme starfield --output "/path/to/notes.pptx"
    ```
 
 3. Parse the command's JSON result. On success, report the PPTX path and slide count, and report any warnings with their source line numbers. On failure, use the returned error message to address the blocker.

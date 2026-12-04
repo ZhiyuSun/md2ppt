@@ -6,8 +6,8 @@ const { loadTheme } = require('./theme.cjs');
 const projectRoot = resolve(__dirname, '..');
 const help = `用法 md-to-ppt <笔记.md> [--output <文件.pptx>] [--theme <名称或主题.json>] [--background <图片>] [--overwrite]
 
-内置主题为 default、blueprint、terminal、lab、lecture、editorial 和 pdf-match。省略输出路径时，成品写入项目的 output/ 目录。
-pdf-match 支持 --background 指定本地 PNG 或 JPEG。
+内置主题为 default、blueprint、terminal、lab、lecture、editorial 和 starfield。省略输出路径时，成品写入项目的 output/ 目录。
+starfield 支持 --background 指定本地 PNG 或 JPEG。
 成功或失败均返回一行 JSON。--overwrite 允许替换同名成品。`;
 
 async function savePresentation(path, data, overwrite) {
@@ -39,7 +39,7 @@ async function convert(input, options) {
   const theme = await loadTheme(options.theme);
   let backgroundPath;
   if (options.background !== undefined) {
-    if (theme.design.layout !== 'pdf-match') throw new Error('--background 用于 pdf-match 版式。');
+    if (theme.design.layout !== 'starfield') throw new Error('--background 用于 starfield 版式。');
     backgroundPath = resolve(options.background);
     if (!/\.(?:png|jpe?g)$/i.test(extname(backgroundPath)) || !(await stat(backgroundPath)).isFile()) {
       throw new Error('背景路径必须指向本地 PNG 或 JPEG 文件。');
